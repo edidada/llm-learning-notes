@@ -100,13 +100,14 @@ static void test_matvec_int8(void) {
     }
 
     int8_t wq[ROWS][COLS];
-    float w_scales[ROWS][GROUP];
+    /* Flat [ROWS * groups] layout, matching matvec_int8's w_scales[r * groups + g]. */
+    float w_scales[ROWS * 2];
     int8_t xq[COLS];
     float x_scales[GROUP];
 
     for (int r = 0; r < ROWS; r++) {
         for (int g = 0; g < groups; g++) {
-            quantize_group_int8(&w[r][g * GROUP], &wq[r][g * GROUP], &w_scales[r][g], GROUP);
+            quantize_group_int8(&w[r][g * GROUP], &wq[r][g * GROUP], &w_scales[r * groups + g], GROUP);
         }
     }
     for (int g = 0; g < groups; g++) {
@@ -114,7 +115,7 @@ static void test_matvec_int8(void) {
     }
 
     float y[ROWS];
-    matvec_int8(&wq[0][0], &w_scales[0][0], xq, x_scales, y, ROWS, COLS, GROUP);
+    matvec_int8(&wq[0][0], w_scales, xq, x_scales, y, ROWS, COLS, GROUP);
 
     for (int r = 0; r < ROWS; r++) {
         float ref = 0.0f;
