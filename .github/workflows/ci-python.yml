@@ -1,0 +1,47 @@
+name: ci-python
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "labs/python/**"
+      - ".github/workflows/ci-python.yml"
+  pull_request:
+    paths:
+      - "labs/python/**"
+      - ".github/workflows/ci-python.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-labs:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lab: "01-micrograd"
+            module: "llmlab_micrograd"
+          - lab: "02-tiny-gpt"
+            module: "llmlab_tinygpt"
+          - lab: "03-rag-mini"
+            module: "llmlab_ragmini"
+          - lab: "04-lora-dpo"
+            module: "llmlab_loradpo"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "labs/python/${{ matrix.lab }}/pyproject.toml"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e "./labs/python/${{ matrix.lab }}[test]"
+      - name: Test
+        run: pytest -q "labs/python/${{ matrix.lab }}/tests"
+      - name: Demo
+        run: python -m ${{ matrix.module }}

@@ -1,0 +1,30 @@
+name: ci-c
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "labs/c/**"
+      - ".github/workflows/ci-c.yml"
+  pull_request:
+    paths:
+      - "labs/c/**"
+      - ".github/workflows/ci-c.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  c-labs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S labs/c/01-int8-quant -B build/c -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build/c --parallel
+      - name: Test
+        run: ctest --test-dir build/c --output-on-failure
+      - name: Demo
+        run: ./build/c/demo_quant

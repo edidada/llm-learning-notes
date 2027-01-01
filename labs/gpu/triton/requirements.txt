@@ -1,0 +1,3 @@
+# GPU labs: torch is usually pre-installed on Kaggle / Colab / AutoDL images.
+torch>=2.3
+triton>=3.0

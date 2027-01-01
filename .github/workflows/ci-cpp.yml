@@ -1,0 +1,30 @@
+name: ci-cpp
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "labs/cpp/**"
+      - ".github/workflows/ci-cpp.yml"
+  pull_request:
+    paths:
+      - "labs/cpp/**"
+      - ".github/workflows/ci-cpp.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cpp-labs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S labs/cpp/01-kv-cache-attention -B build/cpp -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build/cpp --parallel
+      - name: Test
+        run: ctest --test-dir build/cpp --output-on-failure
+      - name: Demo
+        run: ./build/cpp/demo_attention

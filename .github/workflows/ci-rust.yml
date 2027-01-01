@@ -1,0 +1,29 @@
+name: ci-rust
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "labs/rust/**"
+      - ".github/workflows/ci-rust.yml"
+  pull_request:
+    paths:
+      - "labs/rust/**"
+      - ".github/workflows/ci-rust.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust-labs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test
+        run: cargo test --workspace --manifest-path labs/rust/Cargo.toml
+      - name: Run demos
+        run: |
+          cargo run --quiet --manifest-path labs/rust/Cargo.toml -p bpe-tokenizer --bin bpe-demo
+          cargo run --quiet --manifest-path labs/rust/Cargo.toml -p vector-search

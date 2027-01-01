@@ -1,0 +1,9 @@
+[package]
+name = "bpe-tokenizer"
+version = "0.1.0"
+edition = "2021"
+description = "Byte-level BPE tokenizer trained from scratch (std only)"
+
+[[bin]]
+name = "bpe-demo"
+path = "src/main.rs"
