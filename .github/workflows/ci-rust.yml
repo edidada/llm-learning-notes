@@ -27,3 +27,4 @@ jobs:
         run: |
           cargo run --quiet --manifest-path labs/rust/Cargo.toml -p bpe-tokenizer --bin bpe-demo
           cargo run --quiet --manifest-path labs/rust/Cargo.toml -p vector-search
+          cargo run --quiet --manifest-path labs/rust/Cargo.toml -p prefix-cache

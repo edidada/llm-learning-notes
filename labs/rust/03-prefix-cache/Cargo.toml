@@ -1,0 +1,5 @@
+[package]
+name = "prefix-cache"
+version = "0.1.0"
+edition = "2021"
+description = "SGLang RadixAttention-style radix-tree prefix cache with LRU leaf eviction (std only)"

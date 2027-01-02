@@ -18,13 +18,21 @@ permissions:
 jobs:
   cpp-labs:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lab: 01-kv-cache-attention
+            demo: demo_attention
+          - lab: 02-paged-kv-cache
+            demo: demo_paged_kv
     steps:
       - uses: actions/checkout@v4
       - name: Configure
-        run: cmake -S labs/cpp/01-kv-cache-attention -B build/cpp -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S labs/cpp/${{ matrix.lab }} -B build/cpp-${{ matrix.lab }} -DCMAKE_BUILD_TYPE=Release
       - name: Build
-        run: cmake --build build/cpp --parallel
+        run: cmake --build build/cpp-${{ matrix.lab }} --parallel
       - name: Test
-        run: ctest --test-dir build/cpp --output-on-failure
+        run: ctest --test-dir build/cpp-${{ matrix.lab }} --output-on-failure
       - name: Demo
-        run: ./build/cpp/demo_attention
+        run: ./build/cpp-${{ matrix.lab }}/${{ matrix.demo }}

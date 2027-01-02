@@ -7,7 +7,7 @@
 afterwards (whether the script succeeds or fails).  On the VM this script:
   1) prints GPU / torch / triton / nvcc info;
   2) git-clones the public repo `edidada/llm-learning-notes` (branch main) to /content;
-  3) runs labs/gpu/triton/{01,02,03}_*.py one by one, then compiles+runs
+  3) runs labs/gpu/triton/{01,02,03,04}_*.py one by one, then compiles+runs
      labs/gpu/cuda/01_softmax.cu with nvcc;
   4) writes /content/gpu_lab_results.md and prints it.
 
@@ -68,7 +68,8 @@ def main() -> int:
 
     gpu = f"{REPO_DIR}/labs/gpu"
     rcs: dict[str, int] = {}
-    for name in ("01_fused_softmax.py", "02_flash_attention_lite.py", "03_kv_cache_bench.py"):
+    for name in ("01_fused_softmax.py", "02_flash_attention_lite.py", "03_kv_cache_bench.py",
+                 "04_paged_attention_decode.py"):
         rcs[name], _ = run(f"cd {gpu}/triton && python3 -u {name}")
 
     rcs["nvcc compile"], _ = run(f"nvcc -O2 -o /content/cuda_01_softmax {gpu}/cuda/01_softmax.cu", 300)

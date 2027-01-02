@@ -18,13 +18,21 @@ permissions:
 jobs:
   c-labs:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lab: 01-int8-quant
+            demo: demo_quant
+          - lab: 02-fp8-mx-quant
+            demo: demo_fp8mx
     steps:
       - uses: actions/checkout@v4
       - name: Configure
-        run: cmake -S labs/c/01-int8-quant -B build/c -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S labs/c/${{ matrix.lab }} -B build/c-${{ matrix.lab }} -DCMAKE_BUILD_TYPE=Release
       - name: Build
-        run: cmake --build build/c --parallel
+        run: cmake --build build/c-${{ matrix.lab }} --parallel
       - name: Test
-        run: ctest --test-dir build/c --output-on-failure
+        run: ctest --test-dir build/c-${{ matrix.lab }} --output-on-failure
       - name: Demo
-        run: ./build/c/demo_quant
+        run: ./build/c-${{ matrix.lab }}/${{ matrix.demo }}

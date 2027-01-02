@@ -30,6 +30,10 @@ jobs:
             module: "llmlab_ragmini"
           - lab: "04-lora-dpo"
             module: "llmlab_loradpo"
+          - lab: "05-grpo-rlvr"
+            module: "llmlab_grpo"
+          - lab: "06-moe-routing"
+            module: "llmlab_moe"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -18,9 +18,14 @@ permissions:
 jobs:
   go-labs:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: labs/go/01-inference-gateway
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lab: 01-inference-gateway
+            demo: "."
+          - lab: 02-prefix-router
+            demo: "./cmd/demo"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -28,8 +33,14 @@ jobs:
           go-version: "1.24"
           cache: false
       - name: Vet
+        working-directory: labs/go/${{ matrix.lab }}
         run: go vet ./...
       - name: Test
+        working-directory: labs/go/${{ matrix.lab }}
         run: go test -v ./...
       - name: Build
-        run: go build -o /tmp/inference-gateway .
+        working-directory: labs/go/${{ matrix.lab }}
+        run: go build ./...
+      - name: Demo
+        working-directory: labs/go/${{ matrix.lab }}
+        run: go run ${{ matrix.demo }}

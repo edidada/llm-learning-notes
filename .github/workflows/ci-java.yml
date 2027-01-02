@@ -18,6 +18,10 @@ permissions:
 jobs:
   java-labs:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lab: [01-vector-index, 02-hnsw-binary]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -26,4 +30,4 @@ jobs:
           java-version: "21"
           cache: maven
       - name: Test
-        run: mvn -B -f labs/java/01-vector-index/pom.xml test
+        run: mvn -B -f labs/java/${{ matrix.lab }}/pom.xml test

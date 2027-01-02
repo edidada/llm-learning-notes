@@ -113,6 +113,7 @@ def main() -> int:
     step("01_fused_softmax", [sys.executable, "-u", "01_fused_softmax.py"], triton_dir)
     step("02_flash_attention_lite", [sys.executable, "-u", "02_flash_attention_lite.py"], triton_dir)
     step("03_kv_cache_bench", [sys.executable, "-u", "03_kv_cache_bench.py"], triton_dir)
+    step("04_paged_attention_decode", [sys.executable, "-u", "04_paged_attention_decode.py"], triton_dir)
 
     # --- CUDA C++ experiment: compile with nvcc if present, then run ---
     softmax_bin = os.path.join(WORK, "cuda_01_softmax")
