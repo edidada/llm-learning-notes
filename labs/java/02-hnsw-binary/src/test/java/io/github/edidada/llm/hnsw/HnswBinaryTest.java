@@ -114,7 +114,18 @@ class HnswBinaryTest {
     float[] neg = new float[dim];
     for (int i = 0; i < dim; i++) neg[i] = -a[i];
     long[] cneg = BinaryQuantizer.quantize(neg);
-    assertEquals(dim, BinaryQuantizer.hamming(ca, cneg)); // every sign bit flipped
+    // negating a flips the sign bit only at non-zero entries: a has 5 non-zeros (3 positive, 2 negative)
+    assertEquals(5, BinaryQuantizer.hamming(ca, cneg));
+
+    // fully dense vector: every one of the dim sign bits flips when negated
+    float[] dense = new float[dim];
+    float[] denseNeg = new float[dim];
+    for (int i = 0; i < dim; i++) {
+      dense[i] = (i & 1) == 0 ? 1.0f : -1.0f;
+      denseNeg[i] = -dense[i];
+    }
+    assertEquals(dim, BinaryQuantizer.hamming(
+        BinaryQuantizer.quantize(dense), BinaryQuantizer.quantize(denseNeg)));
 
     assertEquals(0, BinaryQuantizer.hamming(ca, ca));
     assertEquals(BinaryQuantizer.hamming(ca, cneg), BinaryQuantizer.hamming(cneg, ca));

@@ -65,7 +65,9 @@ static void test_e4m3_roundtrip_and_rounding(void) {
 static void test_e5m2(void) {
     CHECK_NEAR(fp8_e5m2_decode(0x3C), 1.0, 0.0);           /* 0_01111_00 */
     CHECK_NEAR(fp8_e5m2_decode(0x7B), 57344.0, 0.0);       /* (1+3/4)*2^15 */
-    CHECK_NEAR(fp8_e5m2_decode(0x04), ldexp(1.0, -16), 0.0); /* min subnormal 2^-16 */
+    CHECK_NEAR(fp8_e5m2_decode(0x01), ldexp(1.0, -16), 0.0); /* min subnormal 1*2^-16 */
+    CHECK_NEAR(fp8_e5m2_decode(0x04), ldexp(1.0, -14), 0.0); /* min normal 1.0*2^(1-15) */
+    CHECK_NEAR(fp8_e5m2_decode(0x03), 3.0 * ldexp(1.0, -16), 0.0); /* max subnormal */
     CHECK(isinf(fp8_e5m2_decode(0x7C)) && fp8_e5m2_decode(0x7C) > 0);
     CHECK(isinf(fp8_e5m2_decode(0xFC)) && fp8_e5m2_decode(0xFC) < 0);
     CHECK(isnan(fp8_e5m2_decode(0x7D)));
