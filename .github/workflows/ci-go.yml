@@ -23,7 +23,7 @@ jobs:
       matrix:
         include:
           - lab: 01-inference-gateway
-            demo: "."
+            demo: ""            # main.go starts an HTTP server and blocks -> no demo step
           - lab: 02-prefix-router
             demo: "./cmd/demo"
     steps:
@@ -42,5 +42,6 @@ jobs:
         working-directory: labs/go/${{ matrix.lab }}
         run: go build ./...
       - name: Demo
+        if: matrix.demo != ''
         working-directory: labs/go/${{ matrix.lab }}
         run: go run ${{ matrix.demo }}
