@@ -97,7 +97,10 @@ def test_clip_blocks_large_ratio_move():
 
 
 def test_training_improves_verifiable_reward():
-    out = train_grpo(digits=4, steps=120, group=8, lr=1.0, epochs=2, seed=0)
+    # lr=4, epochs=8: the per-step logits move is lr * |dL/dlogp| / B ~ 4 * (A/G) / 16, so the
+    # ratio only leaves [1-eps, 1+eps] (exp(+-0.182)) inside a step when lr and the number of
+    # inner epochs are large enough; that is exactly when the PPO clip starts to bind.
+    out = train_grpo(digits=4, steps=120, group=8, lr=4.0, epochs=8, seed=0)
     # uniform start: 1/4 = 25%
     assert out["acc_before"] == pytest.approx(0.25, abs=0.07)
     assert out["acc_after"] > 0.85, f"accuracy after GRPO too low: {out['acc_after']}"
@@ -108,7 +111,7 @@ def test_training_improves_verifiable_reward():
     assert all(np.isfinite(v) for v in out["loss_history"])
     assert out["last_stats"]["kl_mean"] > 0.0
     # clip is exercised because epochs > 1 (ratio drifts from 1 after the first inner step)
-    assert out["clip_frac_mean"] > 0.0
+    assert out["clip_frac_mean"] > 0.01, f"clip was never exercised: {out['clip_frac_mean']}"
 
 
 def test_entropy_shrinks_after_training():
