@@ -2,6 +2,9 @@
 
 > 本目录所有脚本 **不在 GitHub Actions 里运行**（runner 没有 GPU，也不安装 CUDA/Triton）。
 > 由你 在 **Kaggle Notebooks（GPU）/ Google Colab（T4 等） / AutoDL 租用 GPU** 上手动执行，再把输出结果回填到 `docs/09-gpu-labs.md` 的结果记录表。
+>
+> ✅ **2027-01-02 已实测**：Colab 一次性 T4 会话跑通全部 4 个实验（自动释放），数据见 `docs/09-gpu-labs.md` §4 与 `docs/github_action/2027-01-02-gpu-labs-colab-t4.md`。
+> 两种自动提交驱动：`labs/gpu/colab/run_colab_oneshot.py`（`colab run --gpu T4 ...`）与 `labs/gpu/kaggle/`（Kaggle CLI 数据集 + 脚本 kernel，见 `labs/gpu/kaggle/README.md`）。
 
 ## 目录
 
@@ -13,10 +16,22 @@ labs/gpu/
 │   ├── 01_fused_softmax.py                # Triton 融合 softmax：正确性 + 带宽
 │   ├── 02_flash_attention_lite.py         # Triton online-softmax 注意力（非因果，单 query 行）
 │   └── 03_kv_cache_bench.py               # PyTorch：有/无 KV Cache 的解码吞吐对比
-└── cuda/
-    ├── 01_softmax.cu                      # CUDA C++：row-wise softmax kernel + correctness + 计时
-    └── README.md
+├── cuda/
+│   ├── 01_softmax.cu                      # CUDA C++：row-wise softmax kernel + correctness + 计时
+│   └── README.md
+├── colab/
+│   └── run_colab_oneshot.py               # [GPU] Colab CLI 一次性会话驱动：clone 仓库 → 跑完所有实验 → 自动释放
+└── kaggle/
+    ├── README.md                          # [GPU] Kaggle CLI 提交流程（私有 dataset + 脚本 kernel）
+    ├── run_gpu_labs.py                    # Kaggle kernel 入口（code_file）
+    ├── kernel-metadata.json               # kernel: wdidada/llm-learning-notes-gpu-run（T4 x2，不联网）
+    └── dataset-metadata.json              # dataset: wdidada/llm-learning-notes-gpu-labs（labs/gpu 快照）
 ```
+
+> 实测命令（WSL，repo 已 push 到 main 之后）：
+> ```
+> colab run --gpu T4 --timeout 600 -s llm-learning-gpu labs/gpu/colab/run_colab_oneshot.py
+> ```
 
 ## 三个平台怎么跑
 

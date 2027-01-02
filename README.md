@@ -82,7 +82,7 @@ llm-learning-notes/
 | 阶段一 | Markdown 学习笔记（`docs/01`~`04`、`05`、`09`） | 已完成 |
 | 阶段二 | 多语言示例代码 + 子目录构建工具（Python / C / C++ / Rust / Go / Java） | 已完成 |
 | 阶段三 | GitHub Actions 工作流：编译、测试、Demo 输出 | 已完成（6 条 workflow） |
-| 阶段四 | GPU 实验数据回填（`docs/09-gpu-labs.md` 结果表） | 待你在 Kaggle / Colab / AutoDL 上跑 |
+| 阶段四 | GPU 实验数据回填（`docs/09-gpu-labs.md` 结果表） | 已完成：Colab T4 实测全部通过（2027-01-02）；Kaggle T4 队列等待中 |
 
 ## 开发约定
 
