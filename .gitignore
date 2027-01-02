@@ -1,0 +1,4 @@
+# 本地下载的第三方免费 PDF（见 pdfs/README.md），不入库，避免仓库体积暴涨与重复分发
+pdfs/*.pdf
+pdfs/_parts_*/
+pdfs/*.tmp
